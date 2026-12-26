@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLK — Edición · Color Grading · VFX</title>
+  <meta name="description" content="Portafolio de FLK: Edición de video, Color Grading y VFX. Archivo editorial clásico intervenido." />
+
+  <!-- Tipografías: Serif clásica + Plumón firme hecho a mano + Mono técnico -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Patrick+Hand&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=2" />
+
+  <!-- Activa la animación de entrada en tope (scrollY = 0) evitando que el navegador restaure scroll previo -->
+  <script>
+    if (
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !window.location.hash
+    ) {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
+      document.documentElement.classList.add('has-intro');
+    }
+  </script>
+</head>
+<body>
+  <!-- Barra de navegación fija minimalista (transiciona de papel editorial a muro carbón) -->
+  <header class="site-nav theme-paper" id="siteNav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Inicio FLK">FLK</a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#proyectos" class="nav-link nav-link--underlined" data-section="proyectos">
+          <span>PROYECTOS</span>
+          <svg class="hand-underline" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2,8 C32,3 82,11 118,5" pathLength="1" />
+            <path d="M8,11 C42,7 78,12 112,8" pathLength="1" />
+          </svg>
+        </a>
+        <a href="#sobre-mi" class="nav-link" data-section="sobre-mi">SOBRE MÍ</a>
+        <a href="#contacto" class="nav-link nav-link--spark" data-section="contacto">
+          <span>CONTACTO</span>
+          <svg class="hand-sparks" viewBox="0 0 32 24" aria-hidden="true">
+            <path d="M6,14 L12,4 M15,16 L24,8 M18,21 L29,18" pathLength="1" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- =========================================================
+         PORTADA EDITORIAL (HERO) — 90vh iniciales + Parallax 0.35x
+         ========================================================= -->
+    <section class="hero" id="hero" aria-label="Portada editorial FLK">
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <!-- Manchas pequeñas y sutiles de pintura roja sobre el papel editorial -->
+      <svg class="hero-paint-specks" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="speckRough" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+        <g filter="url(#speckRough)" fill="#D90429">
+          <!-- Salpicadura sutil superior izquierda -->
+          <path d="M138,142 C142,138 148,141 146,147 C144,152 136,150 138,142 Z" opacity="0.72" />
+          <circle cx="154" cy="134" r="2.2" opacity="0.65" />
+          <circle cx="129" cy="156" r="1.6" opacity="0.55" />
+          <circle cx="163" cy="152" r="1.3" opacity="0.48" />
+
+          <!-- Manchas pequeñas cerca del margen izquierdo -->
+          <path d="M224,258 C230,254 235,260 231,265 C227,269 221,263 224,258 Z" opacity="0.6" />
+          <circle cx="242" cy="249" r="1.7" opacity="0.52" />
+          <circle cx="192" cy="542" r="2.5" opacity="0.68" />
+          <circle cx="204" cy="554" r="1.4" opacity="0.5" />
+          <circle cx="182" cy="534" r="1.1" opacity="0.45" />
+
+          <!-- Micro-gotas inferiores izquierda -->
+          <path d="M312,684 C317,680 324,685 320,691 C316,695 309,690 312,684 Z" opacity="0.62" />
+          <circle cx="332" cy="676" r="1.8" opacity="0.5" />
+          <circle cx="304" cy="698" r="1.2" opacity="0.45" />
+
+          <!-- Salpicadura sutil superior derecha -->
+          <path d="M1248,176 C1254,172 1261,177 1256,184 C1251,188 1244,182 1248,176 Z" opacity="0.7" />
+          <circle cx="1268" cy="166" r="2" opacity="0.58" />
+          <circle cx="1238" cy="190" r="1.4" opacity="0.5" />
+          <circle cx="1276" cy="184" r="1.1" opacity="0.42" />
+
+          <!-- Manchas pequeñas margen derecho -->
+          <circle cx="1146" cy="296" r="2.1" opacity="0.6" />
+          <circle cx="1158" cy="306" r="1.3" opacity="0.48" />
+          <path d="M1284,562 C1289,558 1295,563 1291,569 C1287,573 1281,568 1284,562 Z" opacity="0.64" />
+          <circle cx="1302" cy="552" r="1.6" opacity="0.52" />
+          <circle cx="1275" cy="576" r="1.2" opacity="0.44" />
+
+          <!-- Micro-gotas inferiores centro/derecha -->
+          <circle cx="1018" cy="692" r="2.2" opacity="0.6" />
+          <circle cx="1030" cy="702" r="1.3" opacity="0.48" />
+          <circle cx="536" cy="178" r="1.7" opacity="0.48" />
+          <circle cx="548" cy="170" r="1.1" opacity="0.4" />
+          <circle cx="886" cy="154" r="1.8" opacity="0.5" />
+        </g>
+      </svg>
+
+      <div class="hero-stage">
+        <!-- Anotación al margen izquierdo (serif tachada + flecha curva dibujada a mano) -->
+        <aside class="margin-note margin-note--left" aria-hidden="true">
+          <svg class="margin-arrow margin-arrow--left" viewBox="0 0 76 58">
+            <path
+              class="draw-stroke draw-stroke--margin-left"
+              d="M14,8 C6,28 24,42 36,28 C44,18 26,12 24,26 C22,40 46,48 68,44"
+              pathLength="1"
+            />
+            <path
+              class="draw-stroke draw-stroke--margin-left-tip"
+              d="M58,37 L69,44 L59,51"
+              pathLength="1"
+            />
+          </svg>
+          <span class="crossed-line crossed-line--1">Crossed-serif</span>
+          <span class="crossed-line crossed-line--2">classical serif</span>
+          <span class="plain-line">small text</span>
+        </aside>
+
+        <!-- Logo FLK pintado a mano letra por letra (F -> L -> K) sobre el PNG real con transparencias -->
+        <div class="hero-brand-wrap">
+          <svg
+            class="hero-flk-logo"
+            viewBox="0 0 1024 768"
+            role="img"
+            aria-label="FLK — Edición, Color Grading y VFX"
+          >
+            <defs>
+              <!-- Partición exacta sin traslape entre F, L y K -->
+              <clipPath id="flkClipF" clipPathUnits="userSpaceOnUse">
+                <path d="M0,0 L382,0 L382,260 L350,280 L350,768 L0,768 Z" />
+              </clipPath>
+              <clipPath id="flkClipL" clipPathUnits="userSpaceOnUse">
+                <path d="M382,0 L600,0 L600,448 L642,465 L642,540 L600,560 L600,768 L350,768 L350,280 L382,260 Z" />
+              </clipPath>
+              <clipPath id="flkClipK" clipPathUnits="userSpaceOnUse">
+                <path d="M600,0 L1024,0 L1024,768 L600,768 L600,560 L642,540 L642,465 L600,448 Z" />
+              </clipPath>
+
+              <!-- Máscara de trazos de brocha para la letra F -->
+              <mask
+                id="flkMaskF"
+                maskUnits="userSpaceOnUse"
+                maskContentUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="1024"
+                height="768"
+              >
+                <!-- Tronco vertical de F + cerdas adelantadas -->
+                <path class="brush-mask f-stem-lead" d="M126,172 L148,564" stroke-width="48" pathLength="1" />
+                <path class="brush-mask f-stem" d="M144,175 L162,562" stroke-width="128" pathLength="1" />
+                <!-- Barra superior de F -->
+                <path class="brush-mask f-top-lead" d="M54,222 L380,198" stroke-width="44" pathLength="1" />
+                <path class="brush-mask f-top" d="M54,238 L380,210" stroke-width="118" pathLength="1" />
+                <!-- Barra media de F -->
+                <path class="brush-mask f-mid" d="M70,390 L344,368" stroke-width="112" pathLength="1" />
+                <!-- Escurrimiento inferior de F -->
+                <path class="brush-mask f-drip" d="M158,546 L160,680" stroke-width="96" pathLength="1" />
+                <!-- Cobertura final para micro-salpicaduras de F -->
+                <rect class="brush-fill f-fill" x="0" y="0" width="385" height="768" fill="white" />
+              </mask>
+
+              <!-- Máscara de trazos de brocha para la letra L -->
+              <mask
+                id="flkMaskL"
+                maskUnits="userSpaceOnUse"
+                maskContentUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="1024"
+                height="768"
+              >
+                <!-- Tronco vertical de L -->
+                <path class="brush-mask l-stem-lead" d="M402,172 L386,542" stroke-width="48" pathLength="1" />
+                <path class="brush-mask l-stem" d="M420,175 L402,545" stroke-width="136" pathLength="1" />
+                <!-- Barra inferior de L -->
+                <path class="brush-mask l-bar" d="M356,508 L642,486" stroke-width="128" pathLength="1" />
+                <!-- Cobertura final de L -->
+                <rect class="brush-fill l-fill" x="348" y="0" width="296" height="768" fill="white" />
+              </mask>
+
+              <!-- Máscara de trazos de brocha para la letra K -->
+              <mask
+                id="flkMaskK"
+                maskUnits="userSpaceOnUse"
+                maskContentUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="1024"
+                height="768"
+              >
+                <!-- Tronco vertical de K + escurrimiento -->
+                <path class="brush-mask k-stem-lead" d="M666,164 L670,554" stroke-width="42" pathLength="1" />
+                <path class="brush-mask k-stem" d="M682,165 L686,556" stroke-width="102" pathLength="1" />
+                <path class="brush-mask k-stem-drip" d="M688,544 L688,612" stroke-width="66" pathLength="1" />
+                <!-- Brazo diagonal superior de K -->
+                <path class="brush-mask k-diag-up" d="M622,432 L932,170" stroke-width="124" pathLength="1" />
+                <!-- Pierna diagonal inferior de K + escurrimiento derecho -->
+                <path class="brush-mask k-diag-down" d="M706,348 L966,556" stroke-width="134" pathLength="1" />
+                <path class="brush-mask k-right-drip" d="M902,526 L906,642" stroke-width="168" pathLength="1" />
+                <!-- Cobertura final para salpicaduras exteriores de K -->
+                <rect class="brush-fill k-fill" x="598" y="0" width="426" height="768" fill="white" />
+              </mask>
+            </defs>
+
+            <!-- Renderizado del PNG real letra por letra respetando todas sus transparencias -->
+            <g class="flk-letter flk-letter--f" clip-path="url(#flkClipF)">
+              <image href="assets/flk-logo.png" width="1024" height="768" mask="url(#flkMaskF)" />
+            </g>
+            <g class="flk-letter flk-letter--l" clip-path="url(#flkClipL)">
+              <image href="assets/flk-logo.png" width="1024" height="768" mask="url(#flkMaskL)" />
+            </g>
+            <g class="flk-letter flk-letter--k" clip-path="url(#flkClipK)">
+              <image href="assets/flk-logo.png" width="1024" height="768" mask="url(#flkMaskK)" />
+            </g>
+          </svg>
+
+          <!-- Subtítulo rojo intervenido -->
+          <p class="hero-subtitle">EDICIÓN · COLOR GRADING · VFX</p>
+
+          <!-- Garabatos rojos editoriales -->
+          <svg class="hero-scribble hero-scribble--top-right" viewBox="0 0 90 42" aria-hidden="true">
+            <path class="draw-stroke draw-stroke--scribble-tr" d="M6,14 L78,6 L14,24 L82,18 L20,34 L72,30" pathLength="1" />
+          </svg>
+          <svg class="hero-scribble hero-scribble--bottom-right" viewBox="0 0 110 48" aria-hidden="true">
+            <path class="draw-stroke draw-stroke--scribble-br" d="M6,38 C22,10 28,42 42,16 C54,-4 58,36 74,14 C86,-2 90,28 104,16" pathLength="1" />
+          </svg>
+
+          <!-- Flecha roja apuntando al muro inferior -->
+          <svg class="hero-arrow-down" viewBox="0 0 36 56" aria-hidden="true">
+            <path class="draw-stroke draw-stroke--arrow-shaft" d="M18,4 L18,48" pathLength="1" />
+            <path class="draw-stroke draw-stroke--arrow-head" d="M7,36 L18,50 L29,36" pathLength="1" />
+          </svg>
+        </div>
+
+        <!-- Anotación al margen derecho (plumón rojo + flecha curva hacia K) -->
+        <aside class="margin-note margin-note--right" aria-hidden="true">
+          <svg class="margin-arrow margin-arrow--right" viewBox="0 0 68 38">
+            <path
+              class="draw-stroke draw-stroke--margin-right"
+              d="M62,28 C44,30 26,22 8,10"
+              pathLength="1"
+            />
+            <path
+              class="draw-stroke draw-stroke--margin-right-tip"
+              d="M19,8 L7,9 L12,20"
+              pathLength="1"
+            />
+          </svg>
+          <span>Hand-drawn</span>
+          <span>margin</span>
+          <span>notes</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MURO NEGRO MATE AGRIETADO — Sube a 1x sobre la portada
+         El borde rasgado asoma en el 10% inferior inicial (90vh-100vh)
+         ========================================================= -->
+    <div class="wall-section" id="wallSection">
+      <!-- Borde orgánico de papel rasgado (transparente arriba, fibra desgarrada y muro negro abajo) -->
+      <div class="torn-edge" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <defs>
+            <!-- Ruido orgánico para generar fibras reales de papel rasgado (sin picos geométricos) -->
+            <filter id="tornPaperRough" x="-5%" y="-25%" width="110%" height="150%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.028 0.085"
+                numOctaves="5"
+                seed="11"
+                result="noise"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="noise"
+                scale="18"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+            <filter id="tornPaperFine" x="-5%" y="-25%" width="110%" height="150%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.065 0.14"
+                numOctaves="4"
+                seed="23"
+                result="fineNoise"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="fineNoise"
+                scale="10"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+
+          <!-- Capa 1: Muro negro mate carbón subiendo con contorno orgánico rasgado -->
+          <path
+            class="torn-edge-wall"
+            filter="url(#tornPaperRough)"
+            d="M-20,56 C70,42 130,68 225,52 C320,36 390,66 495,50 C600,34 690,62 795,48 C900,34 995,64 1105,50 C1215,36 1310,64 1460,48 L1460,130 L-20,130 Z"
+          />
+
+          <!-- Capa 2: Fibra grisácea expuesta del papel roto (deckle pulp) -->
+          <path
+            class="torn-edge-pulp"
+            filter="url(#tornPaperRough)"
+            d="M-20,49 C70,35 130,61 225,45 C320,29 390,59 495,43 C600,27 690,55 795,41 C900,27 995,57 1105,43 C1215,29 1310,57 1460,41 L1460,54 C1310,70 1215,42 1105,56 C995,70 900,40 795,54 C690,68 600,40 495,56 C390,72 320,42 225,58 C130,74 70,48 -20,62 Z"
+          />
+
+          <!-- Capa 3: Filo fino irregular del desgarro interior -->
+          <path
+            class="torn-edge-highlight"
+            filter="url(#tornPaperFine)"
+            d="M-20,47 C70,33 130,59 225,43 C320,27 390,57 495,41 C600,25 690,53 795,39 C900,25 995,55 1105,41 C1215,27 1310,55 1460,39"
+          />
+
+          <!-- Base sólida inferior para unir sin costuras con .wall-surface -->
+          <rect x="0" y="92" width="1440" height="30" fill="#050505" />
+        </svg>
+      </div>
+
+      <!-- Fondo negro mate carbón con textura de grietas y retícula vertical -->
+      <div class="wall-surface">
+        <div class="wall-grid-overlay" aria-hidden="true"></div>
+        <div class="wall-cracks-overlay" aria-hidden="true"></div>
+
+        <!-- GALERÍA DE PROYECTOS (IMAGEN 2) -->
+        <section class="projects-section" id="proyectos" aria-label="Galería de proyectos audiovisuales">
+          <div class="projects-board" id="projectsBoard">
+            <!-- Las tarjetas se inyectan dinámicamente desde projects.js -->
+          </div>
+        </section>
+
+        <!-- SECCIÓN SOBRE MÍ -->
+        <section class="about-section" id="sobre-mi" aria-label="Sobre FLK">
+          <div class="editorial-sheet">
+            <div class="tape tape--top-left" aria-hidden="true"></div>
+            <div class="tape tape--top-right" aria-hidden="true"></div>
+
+            <div class="about-header">
+              <span class="section-marker">02 / ARCHIVO PERSONAL</span>
+              <h2 class="hand-heading">SOBRE MÍ</h2>
+            </div>
+
+            <div class="about-columns">
+              <p class="about-lead">
+                Bajo el sello <strong>FLK</strong> trabajo la narrativa audiovisual desde la sala de montaje,
+                el laboratorio de color y la composición VFX. Mi enfoque parte de la tensión entre lo
+                clásico y lo intervenido: ritmo preciso, textura fílmica y decisiones visuales con carácter.
+              </p>
+              <div class="about-specs">
+                <div class="spec-row">
+                  <span class="spec-label">EDICIÓN</span>
+                  <span class="spec-value">Narrativa, videoclips, documental, tráilers</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">COLOR GRADING</span>
+                  <span class="spec-value">DaVinci Resolve, emulación fílmica, look dev</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">VFX &amp; COMPOSICIÓN</span>
+                  <span class="spec-value">Clean-up, matte painting, integración 2D/3D</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <footer class="contact-section" id="contacto" aria-label="Contacto FLK">
+          <div class="contact-inner">
+            <div class="contact-left">
+              <span class="section-marker">03 / CONTACTO DIRECTO</span>
+              <h2 class="hand-heading hand-heading--lg">¿TIENES UN PROYECTO EN MENTE?</h2>
+              <p class="contact-copy">
+                Disponible para edición de video, corrección de color y supervisión / composición VFX en proyectos
+                comerciales, musicales y cinematográficos.
+              </p>
+            </div>
+
+            <div class="contact-actions">
+              <a href="mailto:javiarturo10022@gmail.com" class="contact-email">
+                <svg class="contact-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M3.5 6.5L12 13L20.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>javiarturo10022@gmail.com ↗</span>
+              </a>
+              <div class="contact-socials">
+                <a
+                  href="https://www.instagram.com/flk_.03?fqnt=MTM4d3d1MTUwNjM4eA%3D%3D&utm_source=qr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-social-link"
+                >
+                  <svg class="contact-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" />
+                  </svg>
+                  <span>INSTAGRAM ↗</span>
+                </a>
+                <a
+                  href="https://wa.me/qr/VJRTBYUVB2ANE1?s=p"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-social-link"
+                >
+                  <svg class="contact-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 3.2C7.14 3.2 3.2 7.14 3.2 12c0 1.68.48 3.25 1.3 4.58L3.4 20.6l4.14-1.08A8.74 8.74 0 0 0 12 20.8c4.86 0 8.8-3.94 8.8-8.8S16.86 3.2 12 3.2Z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9.3 8.8c-.2-.45-.42-.46-.62-.47h-.52c-.18 0-.47.07-.72.34-.25.27-.94.92-.94 2.25 0 1.32.96 2.6 1.1 2.78.13.18 1.86 2.98 4.6 4.06 2.27.9 2.73.72 3.22.67.5-.04 1.59-.65 1.81-1.27.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31-.27-.14-1.59-.78-1.84-.87-.24-.09-.42-.14-.6.13-.18.27-.69.87-.85 1.05-.16.18-.31.2-.58.07-.27-.14-1.13-.42-2.16-1.33-.8-.71-1.34-1.59-1.5-1.86-.15-.27-.02-.42.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.14-.6-1.48-.84-2.02Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  <span>WHATSAPP ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-bottom">
+            <span>© 2026 FLK — EDICIÓN · COLOR GRADING · VFX</span>
+            <span>ARCHIVO INTERVENIDO</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL REPRODUCTOR DE YOUTUBE
+       ========================================================= -->
+  <div
+    class="video-modal"
+    id="videoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="video-modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="video-modal-dialog">
+      <div class="video-modal-bar">
+        <div class="video-modal-meta">
+          <h3 class="video-modal-title" id="modalTitle">TÍTULO DEL PROYECTO</h3>
+          <span class="video-modal-role" id="modalRole">Edición · Color Grading</span>
+        </div>
+
+        <div class="video-modal-controls">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-youtube"
+            id="modalYoutubeLink"
+          >
+            VER EN YOUTUBE ↗
+          </a>
+          <button type="button" class="btn-close-modal" id="modalCloseBtn" aria-label="Cerrar reproductor">
+            ✕ CERRAR
+          </button>
+        </div>
+      </div>
+
+      <div class="video-modal-player" id="modalPlayerContainer">
+        <!-- El iframe de YouTube se monta aquí al abrir -->
+      </div>
+    </div>
+  </div>
+
+  <script src="projects.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

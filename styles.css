@@ -1,0 +1,1370 @@
+/* =========================================================================
+   FLK PORTFOLIO — Archivo Editorial Intervenido
+   Paleta:
+     --paper: #F5F3EE (blanco papel editorial)
+     --wall:  #050505 (negro mate carbón)
+     --red:   #D90429 / --red-bright: #E50914 (carmesí sin neón)
+   ========================================================================= */
+
+:root {
+  --paper: #F5F3EE;
+  --paper-ink: #1A1917;
+  --paper-muted: #5C5852;
+  --paper-grid: rgba(26, 25, 23, 0.08);
+
+  --wall: #050505;
+  --wall-elevated: #0C0C0C;
+  --wall-ink: #F1EFEA;
+  --wall-muted: #9E9990;
+  --wall-grid: rgba(245, 243, 238, 0.06);
+
+  --red: #D90429;
+  --red-bright: #E50914;
+  --red-soft: rgba(217, 4, 41, 0.78);
+
+  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-brush: 'Permanent Marker', Impact, sans-serif;
+  --font-hand: 'Patrick Hand', cursive, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --nav-height: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--wall);
+  color: var(--wall-ink);
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  background-color: var(--paper);
+  color: var(--paper-ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================================
+   BARRA DE NAVEGACIÓN MINIMALISTA
+   ========================================================================= */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 50;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.site-nav.theme-paper {
+  background-color: rgba(245, 243, 238, 0.94);
+  color: var(--paper-ink);
+  border-bottom: 1px solid rgba(26, 25, 23, 0.14);
+  backdrop-filter: blur(6px);
+}
+
+.site-nav.theme-wall {
+  background-color: rgba(5, 5, 5, 0.92);
+  color: var(--wall-ink);
+  border-bottom: 1px solid rgba(245, 243, 238, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.nav-inner {
+  max-width: 1380px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3vw, 2.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3.2vw, 2.75rem);
+}
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--red-bright);
+}
+
+.hand-underline {
+  position: absolute;
+  left: -4%;
+  bottom: -4px;
+  width: 108%;
+  height: 10px;
+  pointer-events: none;
+}
+
+.hand-underline path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.hand-sparks {
+  position: absolute;
+  top: -12px;
+  right: -20px;
+  width: 24px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.hand-sparks path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* =========================================================================
+   PORTADA HERO (90vh iniciales + Parallax 0.35x)
+   ========================================================================= */
+.page-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 90vh;
+  min-height: 540px;
+  width: 100%;
+  z-index: 1;
+  background-color: var(--paper);
+  color: var(--paper-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--nav-height);
+  overflow: hidden;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Retícula editorial sutil sobre papel */
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+  background-size: 20vw 32vh;
+  background-position: center center;
+}
+
+.hero-paint-specks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-stage {
+  position: relative;
+  width: min(1240px, 94vw);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  z-index: 2;
+}
+
+/* Anotaciones al margen */
+.margin-note {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  user-select: none;
+}
+
+.margin-note--left {
+  justify-self: end;
+  align-self: center;
+  margin-top: 4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  color: var(--paper-ink);
+  text-align: left;
+}
+
+.crossed-line {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+}
+
+.crossed-line::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 52%;
+  height: 1.5px;
+  background-color: var(--red);
+  transform-origin: left center;
+  transform: rotate(-1.5deg);
+}
+
+.margin-arrow {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.margin-arrow path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.margin-arrow--left {
+  width: 62px;
+  height: 46px;
+  align-self: flex-end;
+  margin: 0 -0.6rem 0.35rem 0;
+}
+
+.margin-arrow--right {
+  width: 54px;
+  height: 30px;
+  margin: 0 0 0.25rem -1.5rem;
+}
+
+.margin-note--right {
+  justify-self: start;
+  align-self: center;
+  margin-top: -1.5rem;
+  font-family: var(--font-hand);
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  color: var(--red);
+  transform: rotate(-3deg);
+}
+
+/* Contenedor central del logo FLK ampliado (sin imagen de fondo) */
+.hero-brand-wrap {
+  position: relative;
+  width: clamp(320px, 56vw, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 3.25rem;
+}
+
+.hero-flk-logo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 768;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  /* Respeta las transparencias nativas del PNG sobre el papel editorial */
+  filter: contrast(1.03);
+}
+
+/* Trazos base dentro de las máscaras SVG de F, L y K (visibles al 100% sin intro) */
+.brush-mask {
+  fill: none;
+  stroke: #ffffff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brush-fill {
+  opacity: 1;
+}
+
+.hero-subtitle {
+  margin: -1.8rem 0 0;
+  text-align: center;
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(0.76rem, 1.15vw, 1.02rem);
+  letter-spacing: 0.24em;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+/* Garabatos y flecha rojos */
+.hero-scribble {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-scribble path,
+.hero-arrow-down path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-scribble--top-right {
+  width: 72px;
+  top: 8%;
+  right: 2%;
+  transform: rotate(-4deg);
+}
+
+.hero-scribble--bottom-right {
+  width: 96px;
+  bottom: 4%;
+  right: 4%;
+}
+
+.hero-arrow-down {
+  position: absolute;
+  left: 50%;
+  bottom: -0.25rem;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 44px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* =========================================================================
+   MURO NEGRO MATE AGRIETADO — Sube a 1x sobre el Hero
+   El borde orgánico rasgado asoma en el 10% inferior inicial (90vh-100vh)
+   ========================================================================= */
+.wall-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: transparent;
+  /* Se eleva sobre el borde inferior del Hero sin tapa blanca arriba */
+  margin-top: -64px;
+}
+
+.torn-edge {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  background: transparent;
+  overflow: visible;
+  line-height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.torn-edge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.torn-edge-wall {
+  fill: var(--wall);
+}
+
+.torn-edge-pulp {
+  fill: #C6C1B7;
+  opacity: 0.92;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.85));
+}
+
+.torn-edge-highlight {
+  fill: none;
+  stroke: #E9E5DC;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.wall-surface {
+  position: relative;
+  margin-top: -2px;
+  background-color: var(--wall);
+  color: var(--wall-ink);
+  min-height: 100vh;
+  padding-bottom: 4rem;
+  overflow: hidden;
+}
+
+/* Retícula arquitectónica sutil sobre el muro negro */
+.wall-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--wall-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--wall-grid) 1px, transparent 1px);
+  background-size: 20vw 42vh;
+  background-position: center top;
+  z-index: 0;
+}
+
+/* Textura orgánica de grietas y yeso mate carbón */
+.wall-cracks-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 82% 38%, rgba(255, 255, 255, 0.035) 0%, transparent 40%),
+    radial-gradient(circle at 46% 76%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+    repeating-linear-gradient(
+      118deg,
+      transparent 0px,
+      transparent 160px,
+      rgba(255, 255, 255, 0.018) 161px,
+      transparent 162px
+    ),
+    repeating-linear-gradient(
+      28deg,
+      transparent 0px,
+      transparent 220px,
+      rgba(255, 255, 255, 0.015) 221px,
+      transparent 222px
+    );
+}
+
+/* =========================================================================
+   GALERÍA DE VIDEOS EN EL MURO NEGRO (IMAGEN 2)
+   ========================================================================= */
+.projects-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(4rem, 7vw, 6.5rem);
+}
+
+.projects-board {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(2.5rem, 4.5vw, 4.5rem) clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+
+/* Ubicación editorial asimétrica para 4 videos (3 horizontales + 1 vertical) */
+.project-card-slot {
+  position: relative;
+  grid-column: span 6;
+}
+
+.project-card-slot[data-index="0"] {
+  grid-column: 1 / span 6;
+  margin-top: 0.5rem;
+}
+
+.project-card-slot[data-index="1"] {
+  grid-column: 8 / span 4;
+  margin-top: 1.8rem;
+}
+
+.project-card-slot[data-index="2"] {
+  grid-column: 2 / span 5;
+  margin-top: -0.75rem;
+}
+
+.project-card-slot[data-index="3"] {
+  grid-column: 8 / span 5;
+  margin-top: 1.5rem;
+}
+
+/* Tarjeta fotográfica sin bordes blancos (impresa a sangre) */
+.project-photo {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #111;
+  cursor: pointer;
+  text-align: left;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.78),
+    0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.project-photo:hover,
+.project-photo:focus-visible {
+  transform: rotate(0deg) scale(1.022);
+  box-shadow:
+    0 26px 52px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(217, 4, 41, 0.45);
+  outline: none;
+}
+
+.project-photo--portrait .project-media {
+  aspect-ratio: 4 / 5.1;
+}
+
+.project-photo--tall .project-media {
+  aspect-ratio: 3.7 / 5.2;
+}
+
+.project-photo--landscape .project-media {
+  aspect-ratio: 16 / 10.2;
+}
+
+.project-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #121212;
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) brightness(0.88);
+  transition: transform 0.5s ease, filter 0.35s ease;
+}
+
+.project-photo:hover .project-img {
+  transform: scale(1.03);
+  filter: contrast(1.1) brightness(0.96);
+}
+
+/* Textura física de desgaste, dobleces y arrugas sobre la foto */
+.photo-distress {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    /* Doblez diagonal */
+    linear-gradient(
+      132deg,
+      transparent 44%,
+      rgba(255, 255, 255, 0.08) 44.5%,
+      rgba(0, 0, 0, 0.25) 45.2%,
+      transparent 46%
+    ),
+    /* Segundo doblez sutil */
+    linear-gradient(
+      28deg,
+      transparent 72%,
+      rgba(255, 255, 255, 0.06) 72.4%,
+      rgba(0, 0, 0, 0.22) 73%,
+      transparent 73.6%
+    ),
+    /* Desgaste en bordes */
+    radial-gradient(
+      ellipse at center,
+      transparent 62%,
+      rgba(0, 0, 0, 0.52) 100%
+    );
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
+}
+
+/* Cinta adhesiva desgastada (masking tape) */
+.tape {
+  position: absolute;
+  width: 68px;
+  height: 22px;
+  background: linear-gradient(
+    90deg,
+    rgba(226, 219, 198, 0.62) 0%,
+    rgba(212, 204, 180, 0.74) 50%,
+    rgba(226, 219, 198, 0.58) 100%
+  );
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  z-index: 6;
+  pointer-events: none;
+  clip-path: polygon(
+    2% 4%, 98% 0%, 96% 26%, 100% 52%, 97% 78%, 99% 98%,
+    3% 96%, 0% 72%, 4% 46%, 1% 20%
+  );
+}
+
+.tape--top-center {
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 82px;
+}
+
+.tape--top-right {
+  top: -8px;
+  right: -18px;
+  transform: rotate(38deg);
+}
+
+.tape--bottom-left {
+  bottom: -8px;
+  left: -18px;
+  transform: rotate(42deg);
+}
+
+.tape--bottom-right {
+  bottom: -8px;
+  right: -18px;
+  transform: rotate(-36deg);
+}
+
+.tape--top-left {
+  top: -8px;
+  left: -18px;
+  transform: rotate(-38deg);
+}
+
+.tape--left-mid {
+  left: -24px;
+  top: 52%;
+  transform: translateY(-50%) rotate(86deg);
+}
+
+/* Título en plumón rojo hecho a mano encima de la fotografía */
+.project-title {
+  position: absolute;
+  top: 10%;
+  left: 7%;
+  right: 7%;
+  margin: 0;
+  z-index: 4;
+  font-family: var(--font-brush);
+  font-size: clamp(1rem, 1.65vw, 1.48rem);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  color: var(--red-bright);
+  text-transform: uppercase;
+  white-space: pre-line;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+  transform: rotate(-1.2deg);
+}
+
+.project-photo[data-id="fragmentos"] .project-title {
+  top: auto;
+  bottom: 10%;
+}
+
+/* Triángulo Play rojo dibujado a mano, sin borde ni recuadro */
+.hand-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(46px, 5.2vw, 66px);
+  height: clamp(46px, 5.2vw, 66px);
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.84;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.project-photo:hover .hand-play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.hand-play path {
+  fill: rgba(217, 4, 41, 0.85);
+}
+
+.hand-play .play-scratch {
+  fill: none;
+  stroke: rgba(229, 9, 20, 0.9);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Etiquetas y notas al margen en el muro */
+.project-yt-hint {
+  position: absolute;
+  bottom: 7%;
+  right: 6%;
+  z-index: 4;
+  font-family: var(--font-hand);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--red-bright);
+  opacity: 0.9;
+}
+
+.wall-margin-tag {
+  position: absolute;
+  top: -2.2rem;
+  right: -1.5rem;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  color: var(--red-bright);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+.wall-margin-note {
+  position: absolute;
+  left: -6.5rem;
+  top: 38%;
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  line-height: 1.15;
+  color: var(--red-bright);
+  white-space: pre-line;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.wall-footer-prompt {
+  margin-top: 0.9rem;
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--red-bright);
+  opacity: 0.88;
+}
+
+/* =========================================================================
+   SOBRE MÍ & CONTACTO
+   ========================================================================= */
+.about-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 2rem auto 5rem;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.editorial-sheet {
+  position: relative;
+  background-color: var(--paper);
+  color: var(--paper-ink);
+  padding: clamp(2rem, 4.5vw, 3.75rem);
+  transform: rotate(-0.6deg);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72);
+}
+
+.section-marker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--red);
+  margin-bottom: 0.5rem;
+}
+
+.hand-heading {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-brush);
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  line-height: 1.05;
+  color: var(--red);
+  letter-spacing: 0.03em;
+}
+
+.hand-heading--lg {
+  font-size: clamp(1.75rem, 3.4vw, 2.9rem);
+}
+
+.about-columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.about-lead {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.35vw, 1.32rem);
+  line-height: 1.65;
+}
+
+.about-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-left: 2px solid rgba(217, 4, 41, 0.45);
+  padding-left: 1.25rem;
+}
+
+.spec-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.spec-value {
+  font-size: 1.05rem;
+  color: var(--paper-muted);
+}
+
+.contact-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  border-top: 1px solid rgba(245, 243, 238, 0.12);
+}
+
+.contact-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.contact-left {
+  max-width: 560px;
+}
+
+.contact-copy {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--wall-muted);
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.35rem;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  color: var(--wall-ink);
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 0.45rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-email .contact-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--red-bright);
+  flex-shrink: 0;
+}
+
+.contact-email:hover {
+  color: var(--red-bright);
+  transform: translateY(-1px);
+}
+
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.86rem, 1.1vw, 1rem);
+  letter-spacing: 0.12em;
+  color: var(--wall-ink);
+}
+
+.contact-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgba(245, 243, 238, 0.22);
+  border-radius: 3px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-social-link .contact-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--red-bright);
+  flex-shrink: 0;
+}
+
+.contact-social-link:hover {
+  color: var(--red-bright);
+  border-color: var(--red-bright);
+  background-color: rgba(217, 4, 41, 0.08);
+  transform: translateY(-1px);
+}
+
+.contact-bottom {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(245, 243, 238, 0.08);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--wall-muted);
+}
+
+/* =========================================================================
+   MODAL REPRODUCTOR DE YOUTUBE
+   ========================================================================= */
+.video-modal[hidden] {
+  display: none;
+}
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.video-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(4, 4, 4, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.video-modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(980px, 100%);
+  background-color: #0B0B0B;
+  border: 1px solid rgba(245, 243, 238, 0.14);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92);
+  padding: clamp(0.85rem, 2vw, 1.35rem);
+}
+
+.video-modal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.video-modal-title {
+  margin: 0;
+  font-family: var(--font-brush);
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  color: var(--red-bright);
+  letter-spacing: 0.03em;
+}
+
+.video-modal-role {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--wall-muted);
+}
+
+.video-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-youtube {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 0.9rem;
+  background-color: var(--red);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-youtube:hover {
+  background-color: var(--red-bright);
+}
+
+.btn-close-modal {
+  padding: 0.48rem 0.85rem;
+  background: transparent;
+  color: var(--wall-ink);
+  border: 1px solid rgba(245, 243, 238, 0.26);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-close-modal:hover {
+  border-color: var(--red-bright);
+  color: var(--red-bright);
+}
+
+.video-modal-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+}
+
+.video-modal-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* =========================================================================
+   RESPONSIVIDAD (TABLET Y MÓVIL)
+   ========================================================================= */
+@media (max-width: 960px) {
+  .hero-stage {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .margin-note--left,
+  .margin-note--right,
+  .wall-margin-note,
+  .wall-margin-tag {
+    display: none;
+  }
+
+  .projects-board {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.75rem 1.75rem;
+  }
+
+  .project-card-slot,
+  .project-card-slot[data-index="0"],
+  .project-card-slot[data-index="1"],
+  .project-card-slot[data-index="2"],
+  .project-card-slot[data-index="3"] {
+    grid-column: span 1;
+    margin-top: 0;
+  }
+
+  .about-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-actions {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 620px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    height: 88vh;
+  }
+
+  .hero-brand-wrap {
+    width: clamp(270px, 88vw, 420px);
+    padding-bottom: 2.75rem;
+  }
+
+  .hero-subtitle {
+    margin-top: -0.9rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    white-space: normal;
+  }
+
+  .hero-scribble--bottom-right {
+    right: 0;
+    width: 68px;
+  }
+
+  .torn-edge {
+    height: 68px;
+  }
+
+  .projects-board {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+}
+
+/* =========================================================================
+   ANIMACIÓN DE ENTRADA (INTRO)
+   1) t = 0: Lienzo blanco/crema 100% limpio (todo oculto, muro negro fuera abajo)
+   2) 0.08s -> 1.44s: Pintado secuencial de brocha F -> L -> K
+   3) 1.44s -> 2.39s: En paralelo con cubic-bezier(0.22, 1, 0.36, 1):
+      - Disolución suave (opacity 0 -> 1) de todos los elementos secundarios
+      - Entrada desde abajo de la sección negra hasta su posición original
+   ========================================================================= */
+
+@keyframes flkLetterReveal {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  1%,
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes paintBrushStroke {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  2% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeMaskComplete {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes introDissolveIn {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  1% {
+    opacity: 0;
+    visibility: visible;
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes wallSlideInFromBottom {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, max(calc(14vh + 110px), 240px), 0);
+  }
+  1% {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, max(calc(14vh + 110px), 240px), 0);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 1. Estado inicial t = 0: fondo papel limpio, scroll fijo en 0 durante la intro y todo oculto */
+html.has-intro:not(.intro-complete) {
+  background-color: var(--paper);
+  scroll-behavior: auto;
+  overflow: hidden;
+}
+
+html.has-intro:not(.intro-complete) body {
+  overflow: hidden;
+}
+
+html.has-intro:not(.intro-complete) .flk-letter {
+  opacity: 0;
+  visibility: hidden;
+}
+
+html.has-intro:not(.intro-complete) .brush-mask {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+html.has-intro:not(.intro-complete) .brush-fill {
+  opacity: 0;
+}
+
+html.has-intro:not(.intro-complete) .site-nav,
+html.has-intro:not(.intro-complete) .hero-grid-overlay,
+html.has-intro:not(.intro-complete) .hero-paint-specks,
+html.has-intro:not(.intro-complete) .hero-subtitle,
+html.has-intro:not(.intro-complete) .margin-note--left,
+html.has-intro:not(.intro-complete) .margin-note--right,
+html.has-intro:not(.intro-complete) .hero-scribble,
+html.has-intro:not(.intro-complete) .hero-arrow-down {
+  opacity: 0;
+  visibility: hidden;
+}
+
+html.has-intro:not(.intro-complete) .wall-section {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, max(calc(14vh + 110px), 240px), 0);
+  will-change: transform, opacity;
+}
+
+/* 2. Secuencia estricta de pintado del logo: F (0.08s-0.52s) -> L (0.52s-0.92s) -> K (0.92s-1.44s) */
+
+/* --- Letra F --- */
+html.has-intro:not(.intro-complete) .flk-letter--f {
+  animation: flkLetterReveal 0.01s linear 0.08s both;
+}
+html.has-intro:not(.intro-complete) .f-stem-lead {
+  animation: paintBrushStroke 0.18s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+html.has-intro:not(.intro-complete) .f-stem {
+  animation: paintBrushStroke 0.20s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
+}
+html.has-intro:not(.intro-complete) .f-top-lead {
+  animation: paintBrushStroke 0.15s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+html.has-intro:not(.intro-complete) .f-top {
+  animation: paintBrushStroke 0.16s cubic-bezier(0.22, 1, 0.36, 1) 0.23s both;
+}
+html.has-intro:not(.intro-complete) .f-mid {
+  animation: paintBrushStroke 0.15s cubic-bezier(0.22, 1, 0.36, 1) 0.33s both;
+}
+html.has-intro:not(.intro-complete) .f-drip {
+  animation: paintBrushStroke 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+html.has-intro:not(.intro-complete) .f-fill {
+  animation: fadeMaskComplete 0.14s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+/* --- Letra L (inicia al terminar F en 0.52s) --- */
+html.has-intro:not(.intro-complete) .flk-letter--l {
+  animation: flkLetterReveal 0.01s linear 0.52s both;
+}
+html.has-intro:not(.intro-complete) .l-stem-lead {
+  animation: paintBrushStroke 0.19s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+}
+html.has-intro:not(.intro-complete) .l-stem {
+  animation: paintBrushStroke 0.21s cubic-bezier(0.22, 1, 0.36, 1) 0.53s both;
+}
+html.has-intro:not(.intro-complete) .l-bar {
+  animation: paintBrushStroke 0.20s cubic-bezier(0.22, 1, 0.36, 1) 0.70s both;
+}
+html.has-intro:not(.intro-complete) .l-fill {
+  animation: fadeMaskComplete 0.14s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
+}
+
+/* --- Letra K (inicia al terminar L en 0.92s y concluye exactamente en 1.44s) --- */
+html.has-intro:not(.intro-complete) .flk-letter--k {
+  animation: flkLetterReveal 0.01s linear 0.92s both;
+}
+html.has-intro:not(.intro-complete) .k-stem-lead {
+  animation: paintBrushStroke 0.19s cubic-bezier(0.22, 1, 0.36, 1) 0.92s both;
+}
+html.has-intro:not(.intro-complete) .k-stem {
+  animation: paintBrushStroke 0.21s cubic-bezier(0.22, 1, 0.36, 1) 0.93s both;
+}
+html.has-intro:not(.intro-complete) .k-stem-drip {
+  animation: paintBrushStroke 0.20s cubic-bezier(0.22, 1, 0.36, 1) 1.12s both;
+}
+html.has-intro:not(.intro-complete) .k-diag-up {
+  animation: paintBrushStroke 0.18s cubic-bezier(0.22, 1, 0.36, 1) 1.08s both;
+}
+html.has-intro:not(.intro-complete) .k-diag-down {
+  animation: paintBrushStroke 0.19s cubic-bezier(0.22, 1, 0.36, 1) 1.20s both;
+}
+html.has-intro:not(.intro-complete) .k-right-drip {
+  animation: paintBrushStroke 0.14s cubic-bezier(0.22, 1, 0.36, 1) 1.30s both;
+}
+html.has-intro:not(.intro-complete) .k-fill {
+  animation: fadeMaskComplete 0.14s cubic-bezier(0.22, 1, 0.36, 1) 1.30s both;
+}
+
+/* 3. Transición en paralelo justo al terminar K (1.44s -> 2.39s):
+      - Fade-in orgánico (opacity: 0 -> 1) de todo el entorno secundario
+      - Entrada deslizante desde abajo de la sección negra hasta su posición original */
+html.has-intro:not(.intro-complete) .site-nav,
+html.has-intro:not(.intro-complete) .hero-grid-overlay,
+html.has-intro:not(.intro-complete) .hero-paint-specks,
+html.has-intro:not(.intro-complete) .hero-subtitle,
+html.has-intro:not(.intro-complete) .margin-note--left,
+html.has-intro:not(.intro-complete) .margin-note--right,
+html.has-intro:not(.intro-complete) .hero-scribble,
+html.has-intro:not(.intro-complete) .hero-arrow-down {
+  animation: introDissolveIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.44s both;
+}
+
+html.has-intro:not(.intro-complete) .wall-section {
+  animation: wallSlideInFromBottom 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.44s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero {
+    transform: none !important;
+  }
+}
