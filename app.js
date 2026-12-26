@@ -21,10 +21,11 @@
   const modalPlayerContainer = document.getElementById('modalPlayerContainer');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)');
   let lastFocusedEl = null;
 
   /* =======================================================================
-     1. EFECTO PARALLAX (Hero ~0.35x vs Muro negro 1x) + Cambio de Tema en Nav
+     1. EFECTO PARALLAX (Desktop 0.35x / Móvil fixed GPU nativo 0 lag) + Nav Theme
      ======================================================================= */
   let ticking = false;
 
@@ -40,8 +41,8 @@
     const scrollY = Math.max(0, rawScrollY);
     const heroHeight = hero ? hero.offsetHeight : window.innerHeight * 0.9;
 
-    // El Hero fijo retrocede a 0.35x mientras el muro negro sube a 1x (estable en Safari macOS e iOS)
-    if (hero && !prefersReducedMotion.matches) {
+    // En desktop aplica 0.35x; en móvil táctil deja .hero fijo en GPU sin mutar transform por JS (120fps sin lag)
+    if (hero && !prefersReducedMotion.matches && !isCoarsePointer.matches) {
       const clampedScroll = Math.min(scrollY, heroHeight * 1.4);
       const heroOffset = clampedScroll * 0.35;
       hero.style.transform = `translate3d(0, -${heroOffset.toFixed(2)}px, 0)`;
@@ -73,7 +74,6 @@
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('touchmove', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   updateParallaxAndNav();
 

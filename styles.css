@@ -1361,7 +1361,9 @@ html.has-intro:not(.intro-complete) .k-fill {
   animation: fadeMaskComplete 0.14s cubic-bezier(0.22, 1, 0.36, 1) 1.30s both;
 }
 
-/* 3. Transición en paralelo justo al terminar K (1.44s -> 2.39s):
+html.has-intro.intro-complete .wall-section {
+  will-change: auto;
+}
       - Fade-in orgánico (opacity: 0 -> 1) de todo el entorno secundario
       - Entrada deslizante desde abajo de la sección negra hasta su posición original */
 html.has-intro:not(.intro-complete) .site-nav,
