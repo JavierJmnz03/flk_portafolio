@@ -175,6 +175,7 @@ a {
   position: sticky;
   top: 0;
   height: 90vh;
+  height: 90svh;
   min-height: 540px;
   width: 100%;
   z-index: 1;
@@ -418,7 +419,6 @@ a {
 .torn-edge-pulp {
   fill: #C6C1B7;
   opacity: 0.92;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.85));
 }
 
 .torn-edge-highlight {
@@ -1076,6 +1076,19 @@ a {
    RESPONSIVIDAD (TABLET Y MÓVIL)
    ========================================================================= */
 @media (max-width: 960px) {
+  .site-nav.theme-paper,
+  .site-nav.theme-wall {
+    backdrop-filter: none;
+  }
+
+  .site-nav.theme-paper {
+    background-color: rgba(245, 243, 238, 0.98);
+  }
+
+  .site-nav.theme-wall {
+    background-color: rgba(5, 5, 5, 0.98);
+  }
+
   .hero-stage {
     grid-template-columns: 1fr;
     gap: 1rem;

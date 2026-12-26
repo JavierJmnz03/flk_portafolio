@@ -21,6 +21,7 @@
   const modalPlayerContainer = document.getElementById('modalPlayerContainer');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)');
   let lastFocusedEl = null;
 
   /* =======================================================================
@@ -39,11 +40,13 @@
     const scrollY = isIntroRunning() ? 0 : window.scrollY || window.pageYOffset;
     const heroHeight = hero ? hero.offsetHeight : window.innerHeight * 0.9;
 
-    // El Hero se desplaza más lento (~0.35x) mientras el muro negro sube a 1x por encima
-    if (hero && !prefersReducedMotion.matches) {
+    // En desktop aplica parallax 0.35x por JS; en móvil táctil usa sticky nativo (60/120fps sin jitter)
+    if (hero && !prefersReducedMotion.matches && !isCoarsePointer.matches) {
       const clampedScroll = Math.min(scrollY, heroHeight * 1.25);
       const heroOffset = clampedScroll * 0.35;
       hero.style.transform = `translate3d(0, -${heroOffset.toFixed(2)}px, 0)`;
+    } else if (hero && hero.style.transform) {
+      hero.style.transform = '';
     }
 
     // Cambia la barra de navegación de papel editorial a muro carbón al cubrir la portada

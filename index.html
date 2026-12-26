@@ -14,7 +14,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 
   <!-- Activa la animación de entrada en tope (scrollY = 0) evitando que el navegador restaure scroll previo -->
   <script>
@@ -62,15 +62,9 @@
     <section class="hero" id="hero" aria-label="Portada editorial FLK">
       <div class="hero-grid-overlay" aria-hidden="true"></div>
 
-      <!-- Manchas pequeñas y sutiles de pintura roja sobre el papel editorial -->
+      <!-- Manchas pequeñas y sutiles de pintura roja sobre el papel editorial (sin filtros SVG pesados) -->
       <svg class="hero-paint-specks" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <filter id="speckRough" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="7" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </defs>
-        <g filter="url(#speckRough)" fill="#D90429">
+        <g fill="#D90429">
           <!-- Salpicadura sutil superior izquierda -->
           <path d="M138,142 C142,138 148,141 146,147 C144,152 136,150 138,142 Z" opacity="0.72" />
           <circle cx="154" cy="134" r="2.2" opacity="0.65" />
@@ -274,64 +268,25 @@
          El borde rasgado asoma en el 10% inferior inicial (90vh-100vh)
          ========================================================= -->
     <div class="wall-section" id="wallSection">
-      <!-- Borde orgánico de papel rasgado (transparente arriba, fibra desgarrada y muro negro abajo) -->
+      <!-- Borde orgánico de papel rasgado (trazo vectorial detallado sin filtros CPU para 60fps en móvil) -->
       <div class="torn-edge" aria-hidden="true">
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <defs>
-            <!-- Ruido orgánico para generar fibras reales de papel rasgado (sin picos geométricos) -->
-            <filter id="tornPaperRough" x="-5%" y="-25%" width="110%" height="150%">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.028 0.085"
-                numOctaves="5"
-                seed="11"
-                result="noise"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="noise"
-                scale="18"
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
-            <filter id="tornPaperFine" x="-5%" y="-25%" width="110%" height="150%">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.065 0.14"
-                numOctaves="4"
-                seed="23"
-                result="fineNoise"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="fineNoise"
-                scale="10"
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
-          </defs>
-
           <!-- Capa 1: Muro negro mate carbón subiendo con contorno orgánico rasgado -->
           <path
             class="torn-edge-wall"
-            filter="url(#tornPaperRough)"
-            d="M-20,56 C70,42 130,68 225,52 C320,36 390,66 495,50 C600,34 690,62 795,48 C900,34 995,64 1105,50 C1215,36 1310,64 1460,48 L1460,130 L-20,130 Z"
+            d="M0,58 L24,52 L48,57 L74,47 L102,51 L126,61 L154,54 L182,59 L210,49 L238,53 L266,43 L296,49 L324,41 L354,52 L384,58 L412,51 L440,57 L470,48 L498,53 L526,44 L556,49 L586,41 L614,48 L644,54 L674,47 L704,56 L732,50 L762,53 L792,45 L822,49 L852,41 L882,46 L912,53 L942,48 L972,58 L1002,52 L1032,56 L1062,47 L1092,52 L1122,44 L1152,49 L1182,41 L1212,48 L1242,55 L1272,49 L1302,57 L1332,51 L1362,54 L1392,46 L1418,50 L1440,47 L1440,122 L0,122 Z"
           />
 
           <!-- Capa 2: Fibra grisácea expuesta del papel roto (deckle pulp) -->
           <path
             class="torn-edge-pulp"
-            filter="url(#tornPaperRough)"
-            d="M-20,49 C70,35 130,61 225,45 C320,29 390,59 495,43 C600,27 690,55 795,41 C900,27 995,57 1105,43 C1215,29 1310,57 1460,41 L1460,54 C1310,70 1215,42 1105,56 C995,70 900,40 795,54 C690,68 600,40 495,56 C390,72 320,42 225,58 C130,74 70,48 -20,62 Z"
+            d="M0,50 L24,44 L48,49 L74,39 L102,43 L126,53 L154,46 L182,51 L210,41 L238,45 L266,35 L296,41 L324,33 L354,44 L384,50 L412,43 L440,49 L470,40 L498,45 L526,36 L556,41 L586,33 L614,40 L644,46 L674,39 L704,48 L732,42 L762,45 L792,37 L822,41 L852,33 L882,38 L912,45 L942,40 L972,50 L1002,44 L1032,48 L1062,39 L1092,44 L1122,36 L1152,41 L1182,33 L1212,40 L1242,47 L1272,41 L1302,49 L1332,43 L1362,46 L1392,38 L1418,42 L1440,39 L1440,51 L1418,54 L1392,50 L1362,58 L1332,55 L1302,61 L1272,53 L1242,59 L1212,52 L1182,45 L1152,53 L1122,48 L1092,56 L1062,51 L1032,60 L1002,56 L972,62 L942,52 L912,57 L882,50 L852,45 L822,53 L792,49 L762,57 L732,54 L704,60 L674,51 L644,58 L614,52 L586,45 L556,53 L526,48 L498,57 L470,52 L440,61 L412,55 L384,62 L354,56 L324,45 L296,53 L266,47 L238,57 L210,53 L182,63 L154,58 L126,65 L102,55 L74,51 L48,61 L24,56 L0,62 Z"
           />
 
           <!-- Capa 3: Filo fino irregular del desgarro interior -->
           <path
             class="torn-edge-highlight"
-            filter="url(#tornPaperFine)"
-            d="M-20,47 C70,33 130,59 225,43 C320,27 390,57 495,41 C600,25 690,53 795,39 C900,25 995,55 1105,41 C1215,27 1310,55 1460,39"
+            d="M0,49 L24,43 L48,48 L74,38 L102,42 L126,52 L154,45 L182,50 L210,40 L238,44 L266,34 L296,40 L324,32 L354,43 L384,49 L412,42 L440,48 L470,39 L498,44 L526,35 L556,40 L586,32 L614,39 L644,45 L674,38 L704,47 L732,41 L762,44 L792,36 L822,40 L852,32 L882,37 L912,44 L942,39 L972,49 L1002,43 L1032,47 L1062,38 L1092,43 L1122,35 L1152,40 L1182,32 L1212,39 L1242,46 L1272,40 L1302,48 L1332,42 L1362,45 L1392,37 L1418,41 L1440,38"
           />
 
           <!-- Base sólida inferior para unir sin costuras con .wall-surface -->
@@ -496,6 +451,6 @@
   </div>
 
   <script src="projects.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
