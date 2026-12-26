@@ -177,8 +177,9 @@ a {
 }
 
 .hero {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   height: 90vh;
   height: 90svh;
   min-height: 540px;
@@ -395,8 +396,9 @@ a {
   z-index: 2;
   width: 100%;
   background: transparent;
-  /* Se eleva sobre el borde inferior del Hero sin tapa blanca arriba */
-  margin-top: -64px;
+  /* Inicia en el 10% inferior del viewport (90svh - 64px) sobre el Hero fijo */
+  margin-top: calc(90vh - 64px);
+  margin-top: calc(90svh - 64px);
 }
 
 .torn-edge {
@@ -1383,6 +1385,11 @@ html.has-intro:not(.intro-complete) .wall-section {
   }
 
   .hero {
+    position: relative;
     transform: none !important;
+  }
+
+  .wall-section {
+    margin-top: -64px;
   }
 }
