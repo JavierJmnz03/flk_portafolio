@@ -53,8 +53,11 @@
     if (wallSection && siteNav) {
       const wallTop = wallSection.getBoundingClientRect().top;
       const threshold = siteNav.offsetHeight + 12;
+      const isOnWall = wallTop <= threshold;
 
-      if (wallTop <= threshold) {
+      document.documentElement.classList.toggle('on-wall', isOnWall);
+
+      if (isOnWall) {
         siteNav.classList.remove('theme-paper');
         siteNav.classList.add('theme-wall');
       } else {
@@ -72,6 +75,7 @@
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('touchmove', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   updateParallaxAndNav();
 

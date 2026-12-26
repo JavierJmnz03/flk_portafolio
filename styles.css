@@ -38,9 +38,14 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--wall);
+  background-color: var(--paper);
   color: var(--wall-ink);
   font-size: 16px;
+  overflow-x: clip;
+}
+
+html.on-wall {
+  background-color: var(--wall);
 }
 
 body {
@@ -48,7 +53,7 @@ body {
   font-family: var(--font-serif);
   background-color: var(--paper);
   color: var(--paper-ink);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
